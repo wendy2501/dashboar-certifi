@@ -1,0 +1,509 @@
+body {
+    padding-top: 0px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente más moderna */
+    margin: 0;
+    background-color: #f0f2f5; /* Color de fondo más suave */
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Estilos para las pantallas (welcome y dashboard) */
+.screen {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.screen.hidden {
+    display: none;
+    opacity: 0;
+    pointer-events: none; /* Asegura que no se pueda interactuar cuando está oculto */
+}
+
+.screen.active {
+    opacity: 1;
+}
+
+/* Estilos para la pantalla de bienvenida */
+#welcome-screen {
+    background: linear-gradient(135deg, white); /* Degradado de Cisco */
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@keyframes glowMove {
+  0% {
+    background-position: 0% 50%;
+    box-shadow: 0 0 10px rgba(0, 198, 255, 0.6),
+                0 0 20px rgba(156, 39, 176, 0.4),
+                0 0 30px rgba(255, 64, 129, 0.3);
+  }
+  50% {
+    background-position: 100% 50%;
+    box-shadow: 0 0 20px rgba(255, 64, 129, 0.6),
+                0 0 40px rgba(156, 39, 176, 0.5),
+                0 0 60px rgba(0, 198, 255, 0.4);
+  }
+  100% {
+    background-position: 0% 50%;
+    box-shadow: 0 0 10px rgba(0, 198, 255, 0.6),
+                0 0 20px rgba(156, 39, 176, 0.4),
+                0 0 30px rgba(255, 64, 129, 0.3);
+  }
+}
+
+.welcome-content {
+    max-width: 800px;
+    padding: 40px;
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+    background-color: rgba(0, 123, 255, 0.2); /* Azul con transparencia (0.2 = 20%) */
+    border: 3px solid transparent;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+      background-image:
+        linear-gradient(rgba(0, 123, 255, 0.2), rgba(0, 123, 255, 0.2)), /* fondo semitransparente */
+        linear-gradient(90deg, #00c6ff, #9c27b0, #ff4081, #00c6ff); /* degradado del borde */
+    background-size: 300% 300%;
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+
+    /* Animación del brillo */
+    animation: glowMove 6s ease-in-out infinite;
+}
+
+.welcome-content h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.welcome-content p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.welcome-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.welcome-menu li {
+    margin-bottom: 15px;
+}
+
+.menu-button {
+    padding: 15px 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #007bff;
+    background-color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    min-width: 200px;
+}
+
+.menu-button:hover {
+    background-color: #e0e0e0;
+    transform: translateY(-3px);
+}
+
+
+/* Estilos del Dashboard */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    max-width: 1600px; /* Limita el ancho máximo del dashboard */
+    margin: 0 auto; /* Centra el dashboard */
+    background-color: #f0f2f5; /* Fondo del dashboard */
+}
+
+.sidebar {
+    width: 200px; /* Ancho ligeramente mayor para la barra lateral */
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.08); /* Sombra más pronunciada */
+    flex-shrink: 0;
+    border-right: 1px solid #e0e0e0;
+}
+
+.reset-button {
+    width: 100%;
+    padding: 12px;
+    background-color: #dc3545; /* Rojo para reset */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-bottom: 25px;
+    transition: background-color 0.3s ease;
+}
+
+.reset-button:hover {
+    background-color: #c82333;
+}
+
+.filter-section {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.filter-section:last-child {
+    border-bottom: none;
+}
+
+.filter-section h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #555;
+    font-size: 1.1em;
+}
+
+.filter-section label {
+    display: block;
+    margin-bottom: 10px;
+    cursor: pointer;
+    font-size: 0.95em;
+}
+
+.filter-section input[type="checkbox"] {
+    margin-right: 10px;
+    transform: scale(1.1); /* Checkboxes ligeramente más grandes */
+}
+
+.search-filter input[type="text"] {
+    width: calc(100% - 22px); /* Ajuste para padding */
+    padding: 10px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 0.95em;
+}
+
+.filter-section select {
+    width: 100%;
+    padding: 10px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: white;
+    font-size: 0.95em;
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Espacio entre filas */
+}
+
+.kpi-cards {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+
+}
+
+.card {
+    background-color: #fff;
+    padding: 15px 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    width: 200px;
+    height: 145px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.card p {
+    font-size: 0.85em;
+}
+
+.kpi-value {
+    font-size: 2em; /* Tamaño de fuente mayor */
+    font-weight: bold;
+    color: #007bff;
+}
+
+.charts-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.chart-card {
+    height: 380px;
+    background-color: #fff;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    flex: 1;
+    min-width: 220px; /* Ancho mínimo para los gráficos */
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-card.large-chart {
+    flex: 1.5; /* El gráfico de barras más grande ocupa más espacio */
+    min-width: 350px;
+}
+
+.chart-card h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #555;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+/* Estilo para el medidor de porcentaje */
+.gauge-chart-container {
+    position: relative;
+    width: 70px; /* Tamaño ligeramente mayor */
+    height: 50px;
+    margin: 15px auto;
+    border-radius: 90px 90px 0 0;
+    background: conic-gradient(#007bff 68%, #e0e0e0 68%);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    box-sizing: border-box;
+    transform: rotate(180deg);
+}
+
+.gauge-chart-container::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 50px;
+    background-color: white;
+    border-radius: 75px 75px 0 0;
+    z-index: 1;
+}
+
+.gauge-value {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(180deg);
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #007bff;
+    z-index: 2;
+}
+
+
+.tables-row {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.table-card {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    flex: 1;
+    min-width: 320px;
+    display: flex;
+    flex-direction: column;
+}
+
+.table-card h4 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #555;
+    font-size: 1.2em;
+    text-align: center;
+}
+
+.table-header {
+    display: flex;
+    font-weight: bold;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 12px;
+    color: #666;
+    font-size: 0.95em;
+}
+
+.table-header span, .table-row span {
+    flex: 1;
+    padding: 8px 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.table-content {
+    overflow-y: auto;
+    max-height: 350px; /* Altura máxima para el scroll */
+    scrollbar-width: thin; /* Para Firefox */
+    scrollbar-color: #ccc #f0f0f0; /* Para Firefox */
+}
+
+/* Estilo para la barra de desplazamiento (WebKit/Chrome) */
+.table-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.table-content::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+.table-content::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 10px;
+    border: 2px solid #f0f0f0;
+}
+
+
+.table-row {
+    display: flex;
+    padding: 10px 0;
+    border-bottom: 1px dotted #e0e0e0;
+    font-size: 0.9em;
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+/* Ajustes específicos para las columnas de las tablas */
+.resource-table-container .table-header span:nth-child(1),
+.resource-table-container .table-row span:nth-child(1) { flex: 0.8; }
+.resource-table-container .table-header span:nth-child(2),
+.resource-table-container .table-row span:nth-child(2) { flex: 1.2; }
+.resource-table-container .table-header span:nth-child(3),
+.resource-table-container .table-row span:nth-child(3) { flex: 1; }
+
+.certifications-table-container .table-header span:nth-child(1),
+.certifications-table-container .table-row span:nth-child(1) { flex: 2; }
+.certifications-table-container .table-header span:nth-child(2),
+.certifications-table-container .table-row span:nth-child(2) { flex: 0.8; }
+.certifications-table-container .table-header span:nth-child(3),
+.certifications-table-container .table-row span:nth-child(3) { flex: 1; }
+
+.habilidades-table-container .table-header span:nth-child(1),
+.habilidades-table-container .table-row span:nth-child(1) { flex: 1; }
+
+/* Media queries para responsividad */
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+        max-width: 95%; /* Ocupa más ancho en pantallas medianas */
+    }
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #e0e0e0;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .charts-row, .tables-row {
+        flex-direction: column;
+    }
+    .chart-card, .chart-card.large-chart, .table-card, .kpi-cards .card {
+        flex: none;
+        width: 100%;
+        min-width: unset;
+    }
+}
+
+@media (max-width: 768px) {
+    .welcome-content h1 {
+        font-size: 2.2em;
+    }
+    .welcome-content p {
+        font-size: 1em;
+    }
+    .menu-button {
+        padding: 12px 20px;
+        font-size: 1em;
+        min-width: 160px;
+    }
+
+    .main-content {
+        padding: 15px;
+        gap: 15px;
+    }
+    .kpi-cards {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .card {
+        padding: 10px;
+    }
+    .kpi-value {
+        font-size: 2.2em;
+    }
+    .chart-card, .table-card {
+        padding: 15px;
+    }
+    .filter-section h4 {
+        font-size: 1em;
+    }
+    .filter-section label, .search-filter input, .filter-section select {
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-content {
+        padding: 20px;
+    }
+    .welcome-content h1 {
+        font-size: 1.8em;
+    }
+    .welcome-content p {
+        font-size: 0.9em;
+    }
+    .menu-button {
+        min-width: unset;
+        width: 100%;
+    }
+    .sidebar {
+        padding: 15px;
+    }
+    .reset-button {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .chart-card h4, .table-card h4 {
+        font-size: 1em;
+    }
+    .gauge-chart-container {
+        width: 100px;
+        height: 50px;
+        border-radius: 60px 60px 0 0;
+    }
+    .gauge-chart-container::before {
+        width: 90px;
+        height: 45px;
+        border-radius: 45px 45px 0 0;
+    }
+    .gauge-value {
+        font-size: 1.6em;
+        bottom: 8px;
+    }
+}
